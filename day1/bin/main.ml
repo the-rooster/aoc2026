@@ -1,6 +1,3 @@
-
-
-
 module PosMap = Map.Make(Int)
 
 let () =
