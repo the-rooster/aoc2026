@@ -16,7 +16,7 @@ let sort arr =
   List.sort (fun (_a,b) (_c,d) -> d - b) arr
 
 let product nums = 
-  List.fold_left (fun acc (k,_v) -> acc * (k)) 1 nums
+  nums |> List.map fst |> List.fold_left ( * ) 1
 
 let part1 arr =
   let result = (List.take 3 arr) |> product in
