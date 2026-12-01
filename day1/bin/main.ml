@@ -9,8 +9,8 @@ let addone = function
   | None -> Some 1
 
 let count nums =
-  let counts = List.fold_left (fun acc x -> PosMap.update x addone acc ) PosMap.empty nums in
-  PosMap.bindings counts
+  List.fold_left (fun acc x -> PosMap.update x addone acc ) PosMap.empty nums
+  |> PosMap.bindings
 
 let sort arr =
   List.sort (fun (_a,b) (_c,d) -> d - b) arr
@@ -19,12 +19,12 @@ let product nums =
   nums |> List.map fst |> List.fold_left ( * ) 1
 
 let part1 arr =
-  let result = (List.take 3 arr) |> product in
-  Printf.printf "Most freq: %d\n" result
+  List.take 3 arr |> product |>
+  Printf.printf "Most freq: %d\n"
 
 let part2 arr =
-  let result = (List.take 3 (List.rev arr)) |> product in
-  Printf.printf "Least freq: %d" result
+  List.take 3 (List.rev arr) |> product |>
+  Printf.printf "Least freq: %d"
 
 let () =
   let sorted = get_lines |> count |> sort in
