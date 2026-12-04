@@ -92,7 +92,7 @@ let get_squares tree_set =
   ) 0
 
 (* Takes in a set of all trees in (i,j) format. Convert set to a list, and for all trees (in,jn) with in > i and jn >= j, see if
-  there is another pair of trees if you add the distance vector to both trees*)
+  there is another pair of trees if you add the rotated distance vector to both trees*)
 let get_rotated_squares tree_set =
   let tree_list = tree_set |> IntPairMap.to_seq |> List.of_seq |> 
   List.fold_left (fun acc x ->
