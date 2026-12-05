@@ -1,7 +1,5 @@
 let int_value c = int_of_char c - int_of_char '0'
 
-
-
 let append_single s a =
   if s = "0" then (String.make 1 a) else
   s ^ (String.make 1 a)
@@ -56,6 +54,37 @@ let rec get_next_press_sum disp presses seen buttons =
 
       ) 0
 
+let rec get_all_nums_sum disp seen buttons =
+  if (Hashtbl.mem seen disp) then begin
+    0
+  end
+  else begin
+    Hashtbl.add seen disp ();
+    buttons |> List.fold_left (fun acc button ->
+        let new_disp = ref disp in
+        if button.[0] == '*' then
+          new_disp := multiply disp button.[1]
+        else if button.[0] == '/' then
+          new_disp := divide disp button.[1]
+        else if button.[0] == 'o' then
+          new_disp := oct disp
+        else if button.[0] == 'b' then
+          new_disp := bkspc disp
+        else if button.[1] == '-' then
+          new_disp := swap disp button.[0] button.[3]
+        else
+          new_disp := append_single disp button.[0];
+        
+        if (String.length !new_disp) <= 4 && not (Hashtbl.mem seen !new_disp) then begin
+          let res = acc + (int_of_string !new_disp) + (get_all_nums_sum !new_disp seen buttons) in
+          res
+        end
+      else
+        
+        acc
+      ) 0 
+      end
 
 let () = 
-get_buttons |> get_next_press_sum "0" 0 (Hashtbl.create 1000) |> Printf.printf "Part 1: %d\n"
+  get_buttons |> get_next_press_sum "0" 0 (Hashtbl.create 1000) |> Printf.printf "Part 1: %d\n";
+  get_buttons |> get_all_nums_sum "0" (Hashtbl.create 1000) |> Printf.printf "Part 2: %d"; 
