@@ -101,7 +101,7 @@ let label_node_coords (graph: Graph.t) =
      2 has 29,59
      3 has 56,35
 
-     from here we must solve the linear equations to give us a and b and i and j. and then in the process above
+     from here we must solve the linear equations to give us a and b and n. and then in the process above
      we should have found node with id 2026 which when plugging in a and b and n, we get the answer
   *)
 
